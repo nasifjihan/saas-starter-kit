@@ -1,65 +1,249 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, CreditCard, LayoutGrid, Settings } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-full bg-background text-foreground">
+      <header className="border-b">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center gap-2 font-semibold">
+            <span className="inline-block size-2 rounded-full bg-primary" />
+            SaaS Starter
+            <Badge variant="secondary" className="ml-2">
+              Next.js 16
+            </Badge>
+          </Link>
+
+          <nav className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/marketing">Marketing</Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/dashboard">Dashboard</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href="/dashboard">
+                Get Started <ArrowRight />
+              </Link>
+            </Button>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main>
+        <section className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute -left-32 -top-32 size-[28rem] rounded-full bg-primary/15 blur-3xl" />
+            <div className="absolute -right-32 -bottom-32 size-[28rem] rounded-full bg-ring/20 blur-3xl" />
+          </div>
+
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+            <div className="flex flex-col justify-center gap-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge>App Router</Badge>
+                <Badge variant="outline">Tailwind v4</Badge>
+                <Badge variant="outline">Typed Routes</Badge>
+              </div>
+
+              <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+                Ship a modern SaaS faster with a clean dashboard and a polished
+                landing page.
+              </h1>
+
+              <p className="max-w-xl text-pretty text-base text-muted-foreground md:text-lg">
+                A minimal, production-ready template designed for 2026 Next.js
+                projects: App Router, typed routes, strict TypeScript, and a
+                scalable UI kit.
+              </p>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button asChild size="lg">
+                  <Link href="/dashboard">
+                    Open Dashboard <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/marketing">View Marketing Page</Link>
+                </Button>
+              </div>
+
+              <div className="flex flex-col gap-2 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Check className="size-4 text-primary" />
+                  Lint, build, and typecheck are clean by default
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="size-4 text-primary" />
+                  Dashboard routes are fully typed
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="size-4 text-primary" />
+                  Modern component primitives (shadcn-style)
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center">
+              <div className="w-full rounded-2xl border bg-card p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-3 border-b pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-red-500/70" />
+                    <span className="size-2 rounded-full bg-yellow-500/70" />
+                    <span className="size-2 rounded-full bg-green-500/70" />
+                  </div>
+                  <Badge variant="secondary">Dashboard Preview</Badge>
+                </div>
+
+                <div className="grid gap-3 pt-4 sm:grid-cols-2">
+                  <Card size="sm" className="shadow-none ring-0">
+                    <CardHeader className="gap-1">
+                      <CardTitle className="flex items-center gap-2">
+                        <LayoutGrid className="size-4" />
+                        Projects
+                      </CardTitle>
+                      <CardDescription>Manage customer workspaces</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground">
+                      Track status, collaborate, and ship faster.
+                    </CardContent>
+                    <CardFooter className="justify-end">
+                      <Button asChild size="sm" variant="outline">
+                        <Link href="/dashboard/projects">Open</Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+
+                  <Card size="sm" className="shadow-none ring-0">
+                    <CardHeader className="gap-1">
+                      <CardTitle className="flex items-center gap-2">
+                        <CreditCard className="size-4" />
+                        Billing
+                      </CardTitle>
+                      <CardDescription>Plans and subscriptions</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground">
+                      Upgrade tiers and manage invoices.
+                    </CardContent>
+                    <CardFooter className="justify-end">
+                      <Button asChild size="sm" variant="outline">
+                        <Link href="/dashboard/billing">Open</Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+
+                  <Card size="sm" className="shadow-none ring-0 sm:col-span-2">
+                    <CardHeader className="gap-1">
+                      <CardTitle className="flex items-center gap-2">
+                        <Settings className="size-4" />
+                        Settings
+                      </CardTitle>
+                      <CardDescription>Profile and preferences</CardDescription>
+                    </CardHeader>
+                    <CardContent className="grid gap-2 sm:grid-cols-2">
+                      <Input placeholder="Workspace name" aria-label="Workspace name" />
+                      <Input placeholder="Email" aria-label="Email" />
+                    </CardContent>
+                    <CardFooter className="justify-end">
+                      <Button asChild size="sm">
+                        <Link href="/dashboard/settings">
+                          Save <ArrowRight />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t bg-muted/20">
+          <div className="mx-auto w-full max-w-6xl px-6 py-14">
+            <div className="grid gap-4 md:grid-cols-3">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Modern Defaults</CardTitle>
+                  <CardDescription>Strict, typed, and predictable.</CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  Typed routes and a dedicated typecheck script keep navigation
+                  and refactors safe.
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Fast UI Iteration</CardTitle>
+                  <CardDescription>Composable primitives.</CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  Buttons, cards, inputs, and layout building blocks that match
+                  Tailwind v4 tokens.
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Ready for SaaS</CardTitle>
+                  <CardDescription>Dashboard + billing layout.</CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  Start with pages for projects, billing, and settings — extend
+                  into auth, teams, and multi-tenant routing.
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-14 md:grid-cols-2 md:items-center">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-semibold tracking-tight">
+                Get updates when new features land
+              </h2>
+              <p className="text-muted-foreground">
+                Optional: keep this or connect it to your email provider later.
+              </p>
+            </div>
+
+            <form className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Input
+                type="email"
+                placeholder="you@company.com"
+                aria-label="Email address"
+              />
+              <Button type="button">Notify me</Button>
+            </form>
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div>© {new Date().getFullYear()} SaaS Starter</div>
+          <div className="flex items-center gap-4">
+            <Link href="/marketing" className="hover:text-foreground">
+              Marketing
+            </Link>
+            <Link href="/dashboard" className="hover:text-foreground">
+              Dashboard
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
